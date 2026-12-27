@@ -149,8 +149,7 @@ if (search) {
   });
 }
 
-// Enable once the public listing resolves to studio.kogs.pixelkeys.
-const storeAvailable = false;
+const storeAvailable = true;
 if (storeAvailable) {
   const store = "https://apps.apple.com/app/id6852660308";
   function storeLink(label, suffix = "") {
