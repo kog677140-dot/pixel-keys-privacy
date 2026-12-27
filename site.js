@@ -119,7 +119,7 @@ if (piano) {
     setTimeout(() => end(key), 550);
   };
   window.addEventListener("keydown", e => {
-    if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || one("#zoom").open) return;
+    if (e.target.closest("select,input,textarea,button:not(.keys button)") || e.repeat || e.altKey || e.ctrlKey || e.metaKey || one("#zoom").open) return;
     const rect = piano.getBoundingClientRect();
     if (rect.bottom <= 0 || rect.top >= innerHeight) return;
     const button = buttons.find(b => b.dataset.key === e.key.toUpperCase());
@@ -147,4 +147,33 @@ if (search) {
     search.value = "";
     search.oninput();
   });
+}
+
+const finish = one("#finish");
+if (finish) {
+  const devices = [...document.querySelectorAll("#themes .switch button")];
+  const preview = one("#themeView");
+  let device = "iPhone";
+  function renderTheme() {
+    const name = finish.selectedOptions[0].text;
+    const path = "assets/themes/" + device + "-" + finish.value + ".webp";
+    preview.alt = name + " on " + device;
+    preview.src = path;
+    one("#fullTheme").href = path;
+    one("#themeName").textContent = String(finish.selectedIndex + 1).padStart(2, "0")
+      + " / " + finish.length + " · " + name;
+    devices.forEach(b => b.setAttribute("aria-pressed", b.textContent === device));
+  }
+  devices.forEach(b => b.onclick = () => {
+    device = b.textContent;
+    renderTheme();
+  });
+  function stepTheme(by) {
+    finish.selectedIndex = (finish.selectedIndex + by + finish.length) % finish.length;
+    renderTheme();
+  }
+  finish.onchange = renderTheme;
+  one("#prevTheme").onclick = () => stepTheme(-1);
+  one("#nextTheme").onclick = () => stepTheme(1);
+  renderTheme();
 }
