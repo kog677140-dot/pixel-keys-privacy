@@ -124,3 +124,23 @@ if (piano) {
   window.addEventListener("keyup", e => end(e.code));
   window.addEventListener("blur", () => [...voices.keys()].forEach(end));
 }
+
+const search = one("#search");
+if (search) {
+  const rows = [...document.querySelectorAll(".doc details")];
+  const headings = [...document.querySelectorAll(".doc h2")].filter(h => h.nextElementSibling?.matches("details"));
+  search.oninput = () => {
+    const query = search.value.trim().toLowerCase();
+    rows.forEach(row => row.hidden = !row.textContent.toLowerCase().includes(query));
+    headings.forEach(h => {
+      let row = h.nextElementSibling;
+      while (row?.matches("details[hidden]")) row = row.nextElementSibling;
+      h.hidden = !!query && !row?.matches("details");
+    });
+    one("#empty").hidden = rows.some(row => !row.hidden);
+  };
+  document.querySelectorAll("aside a").forEach(link => link.onclick = () => {
+    search.value = "";
+    search.oninput();
+  });
+}

@@ -652,3 +652,66 @@ dialog .arrows {
  .features img {max-height:230px}
  .jam .keys {height:160px}
 }
+
+/* Piano stage */
+.stage {display:grid;grid-template-columns: 46fr 54fr;gap:5%;align-items:center;text-align:left}
+.stage > * {min-width:0}
+.stage h1 {font-size:clamp(44px,5.55vw,80px);margin-top:16px;line-height:1.04}
+.stage p {font-size:clamp(16px,1.32vw,19px);max-width:44ch;margin-left:0}
+.stage .actions {justify-content:flex-start;gap:22px}
+.stage .pill,.bar .pill,.arrows button {border-radius:5px}
+.stage .tag:before {background:var(--purple)}
+#play {scroll-margin-top:32px}
+.hint {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:900;font-size:20px}
+.hint span {font: bold 14px monospace;color:var(--purple)}
+.stage .instrument {border-radius:8px}
+.stage .display {border-left:5px solid var(--gold)}
+.stage .keys {height:clamp(145px,14vw,196px)}
+.hero .land {margin-top:-3vw}
+.strip a {text-decoration:none}
+.strip span {display:block;font-size:16px;margin-top:14px}
+.strip span:after {content:" ↗";color:var(--gold)}
+.gallery .strip {align-items:flex-start}
+.gallery .strip a img {height:auto;aspect-ratio:2.17;object-fit:contain;background:#061521}
+:focus-visible {outline:3px solid #e56a24;outline-offset:4px}
+nav [aria-current] {text-decoration:underline;text-underline-offset:6px;color:var(--purple)}
+.reading {display:grid;grid-template-columns:230px minmax(0,760px);gap:7%;justify-content:center;align-items:start}
+.reading aside {position:sticky;top:32px;margin-top:80px;display:grid;gap:16px;padding:6px 18px 10px;border-left:4px solid var(--purple)}
+.reading aside a {color:var(--purple);font-size:15px;text-decoration:none}
+.reading aside a:hover {text-decoration:underline}
+.reading h2 {scroll-margin-top:24px}
+.reading details[open] summary {color:var(--purple)}
+.reading article {width:100%;min-width:0}
+.reading + footer {border-top:1px solid var(--line)}
+.search {display:block;margin:28px 0 0;font-weight:900}
+.search input {display:block;margin-top:9px;border:2px solid var(--ink);border-radius:5px;background:#fffaf0;font:500 16px Pix,sans-serif;padding:14px;width:100%;color:var(--ink)}
+@media(max-width:900px){
+ .reading {display:flex;flex-direction:column;gap:0;align-items:center}
+ .reading aside {position:static;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px 18px;width:min(100%,760px)}
+ .reading aside strong {display:none}
+ .reading .doc {padding-top:32px}
+ .stage .tag {justify-content:center}
+ .stage {display:block;max-width:610px;text-align:center}
+ .stage h1 {font-size:clamp(40px,9vw,62px)}
+ .stage p {margin:14px auto 20px}
+ .stage .actions {justify-content:center}
+ .stage .pill {padding:12px 16px}
+ #play {margin:38px auto 0;text-align:left}
+ .stage .keys {height:144px}
+ .hint {font-size:17px}
+ .hint span {font-size:12px}
+ .hero .land {margin-top:0}
+}
+@media(max-width:480px){
+ .stage .actions {gap:14px;font-size:14px}
+ .stage .instrument {padding:8px 7px 10px}
+ .stage .display {margin-bottom:7px;min-height:32px;padding:4px 9px;font-size:13px}
+ .reading .doc h2 {font-size:23px}
+ .stage .keys button {font-size:12px}
+}
+@media(max-width:480px){
+ .stage .hint span {font-size:11px}
+ .reading aside {display:flex;padding:0 10px;gap:8px 12px}
+ .reading aside a {font-size:13px}
+}
+@media(pointer:coarse){.stage .hint span {display:none}}

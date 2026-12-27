@@ -23,17 +23,16 @@
 <nav id="navigation" aria-label="Main">
 <a href="index.html#features">Features</a><a href="index.html#gallery">Screenshots</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a>
 </nav>
-<a href="index.html#play" class="pill small">Try the piano ↓</a>
+<a href="#play" class="pill small">Play now ↓</a>
 <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">☰</button>
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
-<h1>Play piano <span>at your pace.</span></h1>
-<p>Follow the falling notes or play your own tune. Pixel Keys brings an 88-key piano and 49 offline lessons and exercises to iPhone and iPad.</p>
-<div class="actions"><a class="pill" href="#play">Play a few notes ↓</a><a class="textbtn" href="#gallery">See screenshots →</a></div>
-</div><img class="land" src="assets/recital.jpg" alt="A pixel art piano recital by the river" fetchpriority="high"></section>
-<section class="jam" id="play"><div class="wrap split">
-<div><div class="tag">Interactive demo</div><h2>Try an octave.</h2><p>Tap the keys or use the letters shown. Try holding two notes together.</p></div>
+<section class="hero"><div class="wrap stage">
+<div class="intro"><div class="tag">iPhone + iPad</div>
+<h1>Play piano<br><span>at your pace.</span></h1>
+<p>Follow the falling notes through 49 offline lessons and exercises, or play freely across 88 keys.</p>
+<div class="actions"><a class="pill" href="#gallery">See the app ↓</a><a class="textbtn" href="#features">Explore features</a></div></div>
+<div id="play" aria-label="Interactive piano" role="region"><div class="hint">Try the keys <span>Tap or use your keyboard</span></div>
 <div class="instrument"><div class="display"><b>PIXEL KEYS</b><output id="pitch">C4 — C5</output></div>
 <div class="keys" role="group" aria-label="Playable piano from middle C to C5"><button class="white" style="--pos:0%" data-key="A" data-note="60" aria-label="C4, shortcut A"><span>A</span></button>
 <button class="black" style="--pos:12.5%" data-key="W" data-note="61" aria-label="C sharp 4, shortcut W"><span>W</span></button>
@@ -49,7 +48,7 @@
 <button class="white" style="--pos:0%" data-key="J" data-note="71" aria-label="B4, shortcut J"><span>J</span></button>
 <button class="white" style="--pos:0%" data-key="K" data-note="72" aria-label="C5, shortcut K"><span>K</span></button>
 </div></div>
-</div></section>
+</div></div><img class="land" src="assets/recital.jpg" alt="A pixel art piano recital by the river" fetchpriority="high"></section>
 <section class="wrap feature" id="features"><div class="tag">Features</div><h2>From five notes to two hands.</h2>
 <div class="features">
 <article><img src="assets/steps.jpg" alt=""><h3>Start with one hand</h3><p>Listen to a phrase, then follow the gold key. Take as long as you need. Try the other hand when you’re ready.</p></article>
@@ -58,13 +57,13 @@
 </div></section>
 <section class="gallery" id="gallery"><div class="wrap"><div class="tag">Screenshots</div><div class="split"><h2>Inside Pixel Keys</h2>
 <div class="arrows"><button id="previous" aria-label="Previous screenshot">←</button><button id="next" aria-label="Next screenshot">→</button></div></div>
-<div class="strip"><a href="assets/phone0.jpg"><img src="assets/phone0.jpg" alt="Classic keyboard on iPhone" loading="lazy"></a>
-<a href="assets/phone3.jpg"><img src="assets/phone3.jpg" alt="Guided practice with falling notes" loading="lazy"></a>
-<a href="assets/phone5.jpg"><img src="assets/phone5.jpg" alt="Offline lessons and exercises" loading="lazy"></a>
-<a href="assets/phone7.jpg"><img src="assets/phone7.jpg" alt="Swipe through pixel piano styles" loading="lazy"></a>
-<a href="assets/exercises.jpg"><img src="assets/exercises.jpg" loading="lazy" alt="Anchor Notes in the iPad exercise library"></a><a href="assets/phone9.jpg"><img src="assets/phone9.jpg" alt="Double mode with two rows of keys" loading="lazy"></a>
-<a href="assets/phone10.jpg"><img src="assets/phone10.jpg" alt="Duo mode for two players" loading="lazy"></a>
-<a href="assets/pad.jpg"><img src="assets/pad.jpg" alt="Classic piano on iPad" loading="lazy"></a></div><small>Choose a screenshot to enlarge it.</small></div></section>
+<div class="strip"><a href="assets/phone0.jpg"><img src="assets/phone0.jpg" alt="Classic keyboard on iPhone" loading="lazy"><span>Classic piano</span></a>
+<a href="assets/phone3.jpg"><img src="assets/phone3.jpg" alt="Guided practice with falling notes" loading="lazy"><span>Guided practice</span></a>
+<a href="assets/phone5.jpg"><img src="assets/phone5.jpg" alt="Offline lessons and exercises" loading="lazy"><span>Lesson library</span></a>
+<a href="assets/phone7.jpg"><img src="assets/phone7.jpg" alt="Swipe through pixel piano styles" loading="lazy"><span>Keyboard styles</span></a>
+<a href="assets/exercises.jpg"><img src="assets/exercises.jpg" loading="lazy" alt="Anchor Notes in the iPad exercise library"><span>Exercises on iPad</span></a><a href="assets/phone9.jpg"><img src="assets/phone9.jpg" alt="Double mode with two rows of keys" loading="lazy"><span>Double keyboard</span></a>
+<a href="assets/phone10.jpg"><img src="assets/phone10.jpg" alt="Duo mode for two players" loading="lazy"><span>Duo mode</span></a>
+<a href="assets/pad.jpg"><img src="assets/pad.jpg" alt="Classic piano on iPad" loading="lazy"><span>Classic on iPad</span></a></div><small>Swipe or use the arrows to browse. Select an image to enlarge it.</small></div></section>
 <section class="wrap faq"><div><div class="tag">Quick help</div><h2>Before you play</h2><a class="textbtn" href="support.html">Visit Support →</a></div><div><details><summary>Can I play without an internet connection?</summary><p>Yes. All 88 piano keys and 49 lessons and exercises are included in the app. You don’t need an account. If a backing track is stored in the cloud, download it to your device before going offline.</p></details>
 <details><summary>Where should I start?</summary><p>Tap Library, open the Lessons filter and choose Exercises. Pick Five Finger Steps · RH and tap Listen. Switch to Practice and play the gold key. The exercise waits for you before moving on.</p></details>
 <details><summary>Can two people play on the same screen?</summary><p>Tap the keyboard icon in the top toolbar and choose Duo. One row turns around so you can sit across from each other. Double keeps both rows facing you. The zoom buttons resize both rows together.</p></details></div></section>
