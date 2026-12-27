@@ -8,41 +8,45 @@ one("nav").onclick = () => {
   if (document.body.classList.contains("expanded")) menu.click();
 };
 if (one("#zoom")) {
-  const strip = one(".strip");
-  const cards = [...strip.querySelectorAll("a")];
-  function update() {
-    const last = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
-    one("#previous").disabled = strip.scrollLeft < 2;
-    one("#next").disabled = last;
-  }
-  function move(dir) {
-    const positions = cards.map(card => card.offsetLeft - cards[0].offsetLeft);
-    if (dir < 0) positions.reverse();
-    const target = positions.find(x => (x - strip.scrollLeft) * dir > 2);
-    strip.scrollTo({ left: target ?? (dir > 0 ? strip.scrollWidth : 0) });
-  }
-  one("#previous").onclick = () => move(-1);
-  one("#next").onclick = () => move(1);
-  strip.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
   const zoom = one("#zoom");
+  let activeCards;
+  document.querySelectorAll(".device").forEach(group => {
+    const strip = group.querySelector(".strip");
+    const cards = [...strip.querySelectorAll("a")];
+    function update() {
+      const last = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+      group.querySelector(".previous").disabled = strip.scrollLeft < 2;
+      group.querySelector(".next").disabled = last;
+    }
+    function move(dir) {
+      const positions = cards.map(card => card.offsetLeft - cards[0].offsetLeft);
+      if (dir < 0) positions.reverse();
+      const target = positions.find(x => (x - strip.scrollLeft) * dir > 2);
+      strip.scrollTo({ left: target ?? (dir > 0 ? strip.scrollWidth : 0) });
+    }
+    group.querySelector(".previous").onclick = () => move(-1);
+    group.querySelector(".next").onclick = () => move(1);
+    strip.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    cards.forEach(
+      (a, i) =>
+        (a.onclick = (e) => {
+          e.preventDefault();
+          activeCards = cards;
+          show(i);
+        }),
+    );
+  });
   let index;
   function show(i) {
-    index = (i + cards.length) % cards.length;
-    const img = cards[index].firstElementChild;
+    index = (i + activeCards.length) % activeCards.length;
+    const img = activeCards[index].firstElementChild;
     const preview = zoom.querySelector("img");
     preview.src = img.src;
     preview.alt = img.alt;
     if (!zoom.open) zoom.showModal();
   }
-  cards.forEach(
-    (a, i) =>
-      (a.onclick = (e) => {
-        e.preventDefault();
-        show(i);
-      }),
-  );
   zoom.onclick = (e) => {
     if (e.target === zoom) zoom.close();
   };

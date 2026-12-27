@@ -603,9 +603,6 @@ dialog .arrows {
 .hero {background:linear-gradient(var(--cream) 40%,#ffedd3)}
 .land {height:32vw;object-position:center bottom;mask-image:linear-gradient(transparent,#000 11%)}
 .strip {align-items:center}
-.strip img {aspect-ratio:460/1000;object-fit:contain}
-.strip a:nth-last-child(-n+2) {flex-basis:min(76%,640px)}
-.strip a:nth-last-child(-n+2) img {aspect-ratio:auto;max-height:540px}
 .doc {overflow-wrap:anywhere}
 @media(max-width:720px){
  .logo {font-size:clamp(15px,4.4vw,19px)}
@@ -715,3 +712,14 @@ nav [aria-current] {text-decoration:underline;text-underline-offset:6px;color:va
  .reading aside a {font-size:13px}
 }
 @media(pointer:coarse){.stage .hint span {display:none}}
+.device {margin-top:32px}
+.device + .device {border-top:1px solid #ffffff36;padding-top:26px}
+.device-head {display:flex;align-items:center;justify-content:space-between}
+.device-head h3 {color:var(--gold);font-size:clamp(24px,3vw,32px);margin:0}
+.device .strip {margin:10px 0 0}
+.gallery h2 {margin-bottom:12px}
+.gallery .device[aria-labelledby="ipad"] .strip a {flex-basis:min(76vw,420px)}
+.gallery .device[aria-labelledby="ipad"] .strip a img {aspect-ratio:2752/2064}
+@media(max-width:800px){
+ .gallery .device[aria-labelledby="ipad"] .strip a {flex-basis:min(86%,420px)}
+}
