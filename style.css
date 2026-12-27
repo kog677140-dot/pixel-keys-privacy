@@ -723,3 +723,6 @@ nav [aria-current] {text-decoration:underline;text-underline-offset:6px;color:va
 @media(max-width:800px){
  .gallery .device[aria-labelledby="ipad"] .strip a {flex-basis:min(86%,420px)}
 }
+@media (max-width:720px) {
+  .foot .row a[href*="apps.apple.com"] {padding:12px 0}
+}

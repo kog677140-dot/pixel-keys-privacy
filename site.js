@@ -148,3 +148,31 @@ if (search) {
     search.oninput();
   });
 }
+
+// Enable once the public listing resolves to studio.kogs.pixelkeys.
+const storeAvailable = false;
+if (storeAvailable) {
+  const store = "https://apps.apple.com/app/id6852660308";
+  function storeLink(label, suffix = "") {
+    const link = document.createElement("a");
+    link.href = store + suffix;
+    link.textContent = label;
+    return link;
+  }
+  const header = storeLink("Get the app ↗");
+  header.className = "pill small";
+  one(".bar .pill").replaceWith(header);
+  const actions = one(".stage .actions");
+  if (actions) {
+    const download = storeLink("Download on the App Store ↗");
+    download.className = "pill";
+    actions.querySelector(".pill").replaceWith(download);
+    const screenshots = actions.querySelector(".textbtn");
+    screenshots.href = "#gallery";
+    screenshots.textContent = "Screenshots ↓";
+  }
+  one(".foot .row").append(
+    storeLink("App Store ↗"),
+    storeLink("Rate this app ↗", "?action=write-review")
+  );
+}
